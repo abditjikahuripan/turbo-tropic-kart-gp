@@ -1,7 +1,7 @@
-// Tropical circuit geometry: a closed Catmull-Rom spline sampled into a
+// Volcano circuit geometry: a closed Catmull-Rom spline sampled into a
 // centerline with tangents, normals and arc length, plus scenery anchors,
 // item-box rows, boost pads and the starting grid.
-export const ROAD_HALF = 92;
+export const ROAD_HALF = 128;
 
 const CONTROL = [
   [0, -980], [520, -900], [880, -560], [760, -140], [980, 260],
@@ -72,23 +72,23 @@ export const BOOST_PADS = [
 
 export function gridSlot(track, place) {
   const row = Math.floor(place / 2);
-  const col = place % 2 === 0 ? -38 : 38;
-  const back = 70 + row * 78;
+  const col = place % 2 === 0 ? -47 : 47;
+  const back = 74 + row * 86;
   const p = pointAt(track, 1 - back / track.length, col);
   return { x: p.x, y: p.y, angle: p.angle, idx: p.idx };
 }
 
 export function scenery(track, rand) {
   const trees = [], rocks = [], flowers = [];
-  for (let i = 0; i < 340; i++) {
+  for (let i = 0; i < 400; i++) {
     const frac = rand();
     const side = rand() < 0.5 ? -1 : 1;
-    const lat = side * (ROAD_HALF + 55 + rand() * 520);
+    const lat = side * (ROAD_HALF + 78 + rand() * 560);
     const p = pointAt(track, frac, lat);
-    if (nearestSample(track, p.x, p.y, p.idx).dist < ROAD_HALF + 42) continue;
+    if (nearestSample(track, p.x, p.y, p.idx).dist < ROAD_HALF + 58) continue;
     const kind = rand();
-    if (kind < 0.62) trees.push({ x: p.x, y: p.y, r: 22 + rand() * 30, hue: rand() });
-    else if (kind < 0.8) rocks.push({ x: p.x, y: p.y, r: 10 + rand() * 20, a: rand() * 6.28 });
+    if (kind < 0.62) trees.push({ x: p.x, y: p.y, r: 26 + rand() * 34, hue: rand() });
+    else if (kind < 0.8) rocks.push({ x: p.x, y: p.y, r: 12 + rand() * 24, a: rand() * 6.28 });
     else flowers.push({ x: p.x, y: p.y, c: Math.floor(rand() * 5) });
   }
   return { trees, rocks, flowers };

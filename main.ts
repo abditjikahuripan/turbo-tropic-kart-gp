@@ -1,4 +1,4 @@
-// Turbo Tropic Kart GP entry hand-in (Node 22, standard library only).
+// VOLCANO DRIFT GP entry hand-in (Node 22, standard library only).
 // Copies the offline browser game in game/ plus screenshots/ into the output
 // directory and writes dossier.json with the vendored make.fun library, so the
 // gate can rebuild the same dossier byte for byte. Locally, set

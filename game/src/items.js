@@ -1,10 +1,10 @@
-// Comeback items: boost, triple boost, banana peel, homing coconut orb and
+// Comeback items: lava boost, triple lava, banana peel, homing magma orb and
 // a bubble shield. Leaders draw weaker items, tail-enders draw stronger ones.
 export const ITEM_INFO = {
-  boost: { label: 'BOOST', color: '#ff8a2a', icon: '»' },
-  triple: { label: 'TRIPLE BOOST', color: '#ffd23e', icon: '»»' },
+  boost: { label: 'LAVA BOOST', color: '#ff8a2a', icon: '»' },
+  triple: { label: 'TRIPLE LAVA', color: '#ffd23e', icon: '»»' },
   banana: { label: 'BANANA', color: '#ffe45e', icon: '◠' },
-  orb: { label: 'COCONUT ORB', color: '#7ee081', icon: '●' },
+  orb: { label: 'MAGMA ORB', color: '#ff7a00', icon: '●' },
   shield: { label: 'BUBBLE SHIELD', color: '#59c2ff', icon: '◎' },
 };
 

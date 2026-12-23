@@ -4,14 +4,14 @@
 import { ROAD_HALF, nearestSample, pointAt } from './track.js';
 
 export const RACERS = [
-  { name: 'YOU', color: '#ff4757', accent: '#ffffff', helmet: '#ffd23e' },
-  { name: 'MANGO', color: '#ff9f1a', accent: '#5b2d00', helmet: '#2ed573' },
-  { name: 'CORAL', color: '#ff6b9d', accent: '#ffffff', helmet: '#3742fa' },
-  { name: 'LAGOON', color: '#1e90ff', accent: '#dff6ff', helmet: '#ff6b81' },
-  { name: 'PALM', color: '#2ed573', accent: '#064e2b', helmet: '#ffa502' },
-  { name: 'SUNSET', color: '#e84118', accent: '#ffeaa7', helmet: '#00d2ff' },
-  { name: 'ORCHID', color: '#a55eea', accent: '#ffffff', helmet: '#7bed9f' },
-  { name: 'SANDY', color: '#eccc68', accent: '#7a4a00', helmet: '#ff4757' },
+  { name: 'YOU', color: '#ff3b30', accent: '#ffffff', helmet: '#ffcf3f' },
+  { name: 'MAGMA', color: '#ff7a00', accent: '#ffe08a', helmet: '#00d2ff' },
+  { name: 'EMBER', color: '#ff2e88', accent: '#ffffff', helmet: '#7bed9f' },
+  { name: 'PYRO', color: '#ffb300', accent: '#7a1e00', helmet: '#3742fa' },
+  { name: 'CINDER', color: '#8e44ec', accent: '#ffd6ff', helmet: '#ff9f1a' },
+  { name: 'BASALT', color: '#00b8d9', accent: '#e0fbff', helmet: '#ff4757' },
+  { name: 'ASH', color: '#b8c4ce', accent: '#263238', helmet: '#ff6b81' },
+  { name: 'ONYX', color: '#5f27cd', accent: '#00e5ff', helmet: '#ffd23e' },
 ];
 
 export function makeKart(spec, slot, isPlayer, skill) {
@@ -112,7 +112,7 @@ export function aiControl(kart, dt, track, world, playerProgress) {
   kart.aiThink -= dt;
   if (kart.aiThink <= 0) {
     kart.aiThink = 1.4 + Math.random() * 1.8;
-    kart.aiOffset = (Math.random() * 2 - 1) * 52;
+    kart.aiOffset = (Math.random() * 2 - 1) * 72;
     if (kart.item && Math.random() < 0.75) kart.wantItem = true;
   }
   let offset = kart.aiOffset;
@@ -120,7 +120,7 @@ export function aiControl(kart, dt, track, world, playerProgress) {
     const dx = b.x - kart.x, dy = b.y - kart.y;
     const ahead = dx * Math.cos(kart.angle) + dy * Math.sin(kart.angle);
     if (ahead > 0 && ahead < 150 && Math.abs(dx * -Math.sin(kart.angle) + dy * Math.cos(kart.angle)) < 55) {
-      offset += (kart.lateral > 0 ? -58 : 58);
+      offset += (kart.lateral > 0 ? -74 : 74);
     }
   }
   const look = 0.012 + Math.min(0.02, kart.speed / 22000);
@@ -144,8 +144,8 @@ export function collideKarts(karts, events) {
       const a = karts[i], b = karts[j];
       const dx = b.x - a.x, dy = b.y - a.y;
       const d = Math.hypot(dx, dy);
-      if (d > 0.01 && d < 52) {
-        const push = (52 - d) / 2, ux = dx / d, uy = dy / d;
+      if (d > 0.01 && d < 58) {
+        const push = (58 - d) / 2, ux = dx / d, uy = dy / d;
         a.x -= ux * push; a.y -= uy * push;
         b.x += ux * push; b.y += uy * push;
         const bump = 46;
