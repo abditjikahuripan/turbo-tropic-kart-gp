@@ -142,7 +142,7 @@ class KartGame {
         if (Math.random() < 0.65) {
           this.renderer.trail(
             kart.x - Math.cos(kart.angle) * 46, kart.y - Math.sin(kart.angle) * 46,
-            kart.boost > 1.2 ? '#40e0ff' : '#ffb347',
+            kart.boost > 1.2 ? '#ff9f1a' : '#ffb347',
           );
         }
       },
@@ -178,7 +178,7 @@ class KartGame {
     this.raceTime = 74.6;
     const stage = (frac, spread, lap, playerItem, banner) => {
       this.karts.forEach((kart, i) => {
-        const back = (i === 0 ? 2 : i) * spread;
+        const back = [2, 0, 1, 3, 4, 5, 6, 7][i] * spread;
         const lateral = [-46, 42, -12, 58, -64, 18, -30, 66][i];
         const p = pointAt(this.track, frac - back / this.track.length, lateral);
         kart.x = p.x; kart.y = p.y; kart.angle = p.angle; kart.sampleIdx = p.idx;
@@ -194,22 +194,43 @@ class KartGame {
       this.updatePlaces();
       this.camera = { x: this.player.x + Math.cos(this.player.angle) * 90, y: this.player.y + Math.sin(this.player.angle) * 90 };
     };
-    if (name === 'cover') stage(0.115, 118, 2, 'triple', null);
+    if (name === 'cover') {
+      stage(0.605, 92, 2, 'triple', null);
+      this.player.boost = 1.4;
+      this.player.driftCharge = 0.92;
+      this.karts[2].shield = 5;
+      this.karts[4].boost = 1.2;
+      this.world.dropBanana(this.karts[1]);
+      this.world.launchOrb(this.karts[5], this.karts);
+    }
     else if (name === 'grid') {
+      const slots = [7, 0, 1, 2, 3, 4, 5, 6];
+      this.karts.forEach((kart, i) => {
+        const slot = gridSlot(this.track, slots[i]);
+        kart.x = slot.x; kart.y = slot.y; kart.angle = slot.angle; kart.sampleIdx = slot.idx;
+        kart.progress = -slots[i] / 100;
+      });
       this.state = 'countdown';
       this.raceTime = 0;
       this.countdown = 2.4;
       this.camera = { x: this.player.x + 160, y: this.player.y - 40 };
       this.updatePlaces();
     } else if (name === 'items') {
-      stage(0.525, 84, 2, 'orb', null);
+      stage(0.445, 78, 2, 'orb', null);
       this.world.dropBanana(this.karts[3]);
       this.world.launchOrb(this.karts[4], this.karts);
       this.player.shield = 5;
     } else if (name === 'finish') {
-      stage(0.988, 104, 3, 'boost', null);
+      stage(0.995, 88, 3, 'boost', null);
       this.raceTime = 163.8;
       this.updatePlaces();
+      this.karts.forEach((k, i) => {
+        if (k.place <= 4) { k.finished = true; k.finishTime = 158.4 + k.place * 1.7; }
+        void i;
+      });
+      this.player.finished = true;
+      this.player.finishTime = 161.8;
+      this.state = 'finished';
     } else stage(0.115, 118, 2, 'boost', null);
     this.demo = true;
   }
