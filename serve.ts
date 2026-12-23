@@ -41,5 +41,5 @@ createServer((request, response) => {
     response.writeHead(404).end('not found');
   }
 }).listen(port, '127.0.0.1', () => {
-  console.log(`VOLCANO DRIFT GP is on http://localhost:${port}`);
+  console.log(`CORAL SUNRISE GP is on http://localhost:${port}`);
 });

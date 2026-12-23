@@ -1,5 +1,5 @@
-// VOLCANO DRIFT GP: race orchestration for eight karts over three laps
-// of the Magma Ring, with countdown, items, drift boost, live standings,
+// CORAL SUNRISE GP: race orchestration for eight karts over three laps
+// of the Seaside Ring, with countdown, items, drift boost, live standings,
 // results and deterministic screenshot scenes for the entry dossier.
 import { buildTrack, gridSlot, pointAt, scenery, ITEM_ROWS, BOOST_PADS } from './track.js';
 import { RACERS, makeKart, driveKart, aiControl, collideKarts } from './karts.js';
@@ -33,7 +33,7 @@ class KartGame {
     this.pads = BOOST_PADS.map((p) => ({ ...pointAt(this.track, p.frac, p.lateral), frac: p.frac }));
     const boxes = [];
     for (const frac of ITEM_ROWS) {
-      for (const lateral of [-70, 0, 70]) boxes.push(pointAt(this.track, frac, lateral));
+      for (const lateral of [-88, 0, 88]) boxes.push(pointAt(this.track, frac, lateral));
     }
     this.world = new ItemWorld(boxes);
     this.totalLaps = 3;
@@ -195,8 +195,9 @@ class KartGame {
       this.camera = { x: this.player.x + Math.cos(this.player.angle) * 90, y: this.player.y + Math.sin(this.player.angle) * 90 };
     };
     if (name === 'cover') {
-      // Peak action: player 2nd, drifting with lava boost lit, leader just
-      // ahead under the VOLCANO DRIFT GP arch, pack closing behind.
+      // Peak action, clean composition: player lower-left drifting with
+      // sunrise boost lit, one rival clear on the right, leader alone
+      // ahead under the CORAL SUNRISE GP arch. Nobody overlaps.
       const place = (kart, ahead, lateral, lap = 2) => {
         const p = pointAt(this.track, 0.922 + ahead / this.track.length, lateral);
         kart.x = p.x; kart.y = p.y; kart.angle = p.angle; kart.sampleIdx = p.idx;
@@ -206,8 +207,8 @@ class KartGame {
         kart.progress = (lap - 1) + kart.frac;
       };
       const spots = [
-        [0, -38], [240, -95], [25, 98], [-85, -92],
-        [-190, 80], [-300, -60], [-420, 40], [-540, -30],
+        [0, -80], [305, 6], [105, 120], [-175, 104],
+        [-300, -92], [-425, 62], [-550, -42], [-675, 30],
       ];
       this.karts.forEach((kart, i) => place(kart, spots[i][0], spots[i][1]));
       this.player.item = 'triple';
@@ -236,7 +237,7 @@ class KartGame {
       this.countdown = 2.4;
       this.updatePlaces();
     } else if (name === 'items') {
-      // Item chaos on the run to the arch: boxes ahead, shield up, a magma
+      // Item chaos on the run to the arch: boxes ahead, shield up, a coral
       // orb hunting the leader and a banana waiting behind.
       const place = (kart, ahead, lateral) => {
         const p = pointAt(this.track, 0.878 + ahead / this.track.length, lateral);
@@ -247,8 +248,8 @@ class KartGame {
         kart.progress = 1 + kart.frac;
       };
       const spots = [
-        [0, -30], [215, 62], [100, -88], [-125, 88],
-        [-240, -70], [-360, 45], [-480, -35], [-600, 20],
+        [0, -58], [250, 55], [110, -105], [-160, 100],
+        [-285, -80], [-410, 55], [-535, -40], [-660, 25],
       ];
       this.karts.forEach((kart, i) => place(kart, spots[i][0], spots[i][1]));
       this.player.item = 'orb';

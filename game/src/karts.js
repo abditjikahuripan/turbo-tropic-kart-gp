@@ -4,14 +4,14 @@
 import { ROAD_HALF, nearestSample, pointAt } from './track.js';
 
 export const RACERS = [
-  { name: 'YOU', color: '#ff3b30', accent: '#ffffff', helmet: '#ffcf3f' },
-  { name: 'MAGMA', color: '#ff7a00', accent: '#ffe08a', helmet: '#00d2ff' },
-  { name: 'EMBER', color: '#ff2e88', accent: '#ffffff', helmet: '#7bed9f' },
-  { name: 'PYRO', color: '#ffb300', accent: '#7a1e00', helmet: '#3742fa' },
-  { name: 'CINDER', color: '#8e44ec', accent: '#ffd6ff', helmet: '#ff9f1a' },
-  { name: 'BASALT', color: '#00b8d9', accent: '#e0fbff', helmet: '#ff4757' },
-  { name: 'ASH', color: '#b8c4ce', accent: '#263238', helmet: '#ff6b81' },
-  { name: 'ONYX', color: '#5f27cd', accent: '#00e5ff', helmet: '#ffd23e' },
+  { name: 'YOU', color: '#e63946', accent: '#ffffff', helmet: '#ffd23e' },
+  { name: 'WAVE', color: '#0096c7', accent: '#ffffff', helmet: '#ff5a5f' },
+  { name: 'CORAL', color: '#ff5a8f', accent: '#ffffff', helmet: '#2ec5e8' },
+  { name: 'SUNNY', color: '#ffb300', accent: '#e63946', helmet: '#0096c7' },
+  { name: 'PALM', color: '#06a77d', accent: '#ffffff', helmet: '#ffb35c' },
+  { name: 'TIDE', color: '#2ec5e8', accent: '#173042', helmet: '#ff8fab' },
+  { name: 'SHELL', color: '#ff8a2a', accent: '#ffffff', helmet: '#7b2ff7' },
+  { name: 'REEF', color: '#7b2ff7', accent: '#ffd23e', helmet: '#2ecc71' },
 ];
 
 export function makeKart(spec, slot, isPlayer, skill) {
